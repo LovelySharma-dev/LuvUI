@@ -10,7 +10,7 @@ export const AuthProvider = ({children}) => {
     const checkAuth = async () => {
         try {
             const res = await api.get("/auth/check")
-            setAuthUser(res.data.user)
+            setAuthUser(res.data.data)
         } catch (error) {
             setAuthUser(null)
         }
