@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter } from "react-router-dom";
 import PublicLayout from "./layouts/PublicLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
 import Landing from "./pages/Landing"
@@ -14,7 +14,8 @@ import GenerationHistory from "./pages/GenerationHistory";
 import PaymentHistory from "./pages/PaymentHistory";
 import ProfilePage from "./pages/ProfilePage";
 import AdminPanel from "./pages/AdminPanel";
-
+import Documentation from "./pages/Documentation"
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 const router = createBrowserRouter([
     {
         path: "/",
@@ -23,8 +24,8 @@ const router = createBrowserRouter([
             {index: true,
                 Component: Landing
             },
-            {path: "pricing", Component: Landing},
-            {path: "docs", Component: PricingPage},
+            {path: "pricing", Component: PricingPage},
+            {path: "docs", Component:Documentation},
             {path: "components", Component: ComponentsLibrary},
             {path: "components/:slug", Component: ComponentDetails}
         ]
@@ -39,11 +40,15 @@ const router = createBrowserRouter([
     },
     {
         path: "/dashboard",
-        Component: DashboardLayout,
+       element: (
+        <ProtectedRoute>
+            <DashboardLayout/>
+        </ProtectedRoute>
+       ),
         children: [
             {
                 index: true,
-                element: Dashboard
+                Component: Dashboard
             },
             {path: "studio", Component: AIStudio},
             {path: "history", Component: GenerationHistory},
