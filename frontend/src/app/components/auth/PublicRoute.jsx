@@ -9,7 +9,7 @@ const PublicRoute = ({children}) => {
         return <h1>Loading...</h1>
     }
 
-    if(!authUser){
+    if(authUser){
         return <Navigate to="/dashboard" replace />
     }
   return children

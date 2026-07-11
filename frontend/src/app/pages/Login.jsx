@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import { api } from "../../services/api"
 import {useNavigate} from "react-router-dom"
-
+import Input from '../components/ui/Input';
+import Button from '../components/ui/Button';
 import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
@@ -9,7 +10,7 @@ const Login = () => {
   const {setAuthUser} = useAuth()
 
   const [isLoading, setIsLoading] = useState(false);
-  const [formData, setformData] = useState(
+  const [formData, setFormData] = useState(
     {
 
       email: "",
@@ -18,7 +19,7 @@ const Login = () => {
     
   )
   const handleChange = (e) => {
-    setformData({
+    setFormData({
       ...formData,
       [e.target.name]: e.target.value
     })
@@ -46,18 +47,18 @@ const Login = () => {
   return (
     <form onSubmit={handleSubmit}>
 
-      <label htmlFor="email">Email</label>
-      <input type="email" id='email' 
-      name='email'
+      
+      <Input label="Email" type="email" id='email' 
+      name='email' placeholder="Enter your email"
       value={formData.email}  onChange={handleChange} required
       /> <br />
 
-       <label htmlFor="password">Password</label>
-      <input type="password" id='password' name='password'
-      value={formData.password} onChange={handleChange} required
+      
+      <Input label="Password" type="password" id='password' name='password'
+      value={formData.password} onChange={handleChange} required placeholder="Enter your password"
       /> <br />
 
-       <button type='submit' disabled={isLoading}  > {isLoading ? "Logging in..." : "Login"} </button>
+       <Button type='submit' disabled={isLoading}  > {isLoading ? "Logging in..." : "Login"} </Button>
 
     </form>
   )
