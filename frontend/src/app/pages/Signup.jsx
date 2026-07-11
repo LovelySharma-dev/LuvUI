@@ -1,21 +1,23 @@
 import React, { useState } from 'react'
 import { api } from "../../services/api"
 import {useNavigate} from "react-router-dom"
-
+import Input from '../components/ui/Input';
+import Button from '../components/ui/Button';
 import { useAuth } from "../../context/AuthContext";
 
 const Signup = () => {
   const navigate = useNavigate()
+  const [isLoading, setIsLoading] = useState(false);
 
   const {setAuthUser} = useAuth()
-  const [formData, setformData] = useState({
+  const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     password: ""
   })
 
   const handleChange = (e) => {
-    setformData({
+    setFormData({
       ...formData,
       [e.target.name]: e.target.value
     })
@@ -24,6 +26,7 @@ const Signup = () => {
     e.preventDefault()
 
     try {
+      setIsLoading(true)
       const res = await api.post("/auth/signup", formData)
 
       setAuthUser(res.data.data)
@@ -32,28 +35,30 @@ const Signup = () => {
     } catch (error) {
       console.log(error.response?.data);
       
+    }finally{
+      setIsLoading(false)
     }
   }
   return (
     
     <form onSubmit={handleSubmit}>
-      <label htmlFor="fname">Full Name</label>
-      <input type="text" id='fname' name="fullName" value={formData.fullName}
+      
+      <Input label="FullName" type="text" id='fname' name="fullName" value={formData.fullName} placeholder="Enter your Full Name"
       onChange={handleChange} required
       /> <br />
 
-      <label htmlFor="email">Email</label>
-      <input type="email" id='email' 
-      name='email'
+      
+      <Input label="Email" type="email" id='email' 
+      name='email' placeholder="Enter your email"
       value={formData.email}  onChange={handleChange} required
       /> <br />
 
-      <label htmlFor="password">Password</label>
-      <input type="password" id='password' name='password'
+     
+      <Input label="Password" type="password" id='password' name='password' placeholder="Enter your Password"
       value={formData.password} onChange={handleChange} required
       /> <br />
 
-      <button type='submit'> Create Account </button>
+      <Button  type="submit" loading={isLoading}> Create Account </Button>
 
     </form>
   )

@@ -16,6 +16,26 @@ import ProfilePage from "./pages/ProfilePage";
 import AdminPanel from "./pages/AdminPanel";
 import Documentation from "./pages/Documentation"
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import PublicRoute from "./components/auth/PublicRoute";
+
+// Wrapper components
+const LoginPage = () => (
+    <PublicRoute>
+        <Login/>
+    </PublicRoute>
+)
+
+const SignupPage = () => (
+    <PublicRoute>
+        <Signup/>
+    </PublicRoute>
+)
+
+const ProtectedDashboardLayout = () => (
+    <ProtectedRoute>
+        <DashboardLayout/>
+    </ProtectedRoute>
+)
 const router = createBrowserRouter([
     {
         path: "/",
@@ -32,19 +52,16 @@ const router = createBrowserRouter([
     },
     {
         path: "/login",
-        Component: Login
+        element: <LoginPage/>
     },
     {
         path: "/signup",
-        Component: Signup
+        element: <SignupPage/>
     },
     {
         path: "/dashboard",
-       element: (
-        <ProtectedRoute>
-            <DashboardLayout/>
-        </ProtectedRoute>
-       ),
+       element: <ProtectedDashboardLayout/>
+       ,
         children: [
             {
                 index: true,
