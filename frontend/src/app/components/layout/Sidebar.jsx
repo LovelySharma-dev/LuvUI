@@ -1,43 +1,92 @@
+import {
+  LayoutDashboard,
+  Sparkles,
+  Boxes,
+  History,
+  CreditCard,
+  User,
+} from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const links = [
-  { name: "Dashboard", path: "/dashboard" },
-  { name: "AI Studio", path: "/dashboard/studio" },
-  { name: "Components", path: "/components" },
-  { name: "History", path: "/dashboard/history" },
-  { name: "Payments", path: "/dashboard/payments" },
-  { name: "Profile", path: "/dashboard/profile" },
+  {
+    name: "Dashboard",
+    path: "/dashboard",
+    icon: LayoutDashboard,
+  },
+  {
+    name: "AI Studio",
+    path: "/dashboard/studio",
+    icon: Sparkles,
+  },
+  {
+    name: "Components",
+    path: "/dashboard/components",
+    icon: Boxes,
+  },
+  {
+    name: "History",
+    path: "/dashboard/history",
+    icon: History,
+  },
+  {
+    name: "Payments",
+    path: "/dashboard/payments",
+    icon: CreditCard,
+  },
+  {
+    name: "Profile",
+    path: "/dashboard/profile",
+    icon: User,
+  },
 ];
 
-const Sidebar = () => {
+const Sidebar = ({ isOpen }) => {
   return (
-    <aside className="w-64 border-r border-[var(--sidebar-border)] bg-[var(--sidebar)] p-6">
-
-      <div className="mb-8 text-2xl font-bold">
-        LuvUI
+    <aside
+      className={`min-h-screen
+    transition-all duration-300
+    border-r border-[var(--sidebar-border)]
+    bg-[var(--sidebar)]
+    overflow-hidden
+    ${isOpen ? "w-64 p-6" : "w-20 p-4"}
+  `}
+    >
+      <div className="mb-8 flex h-10 items-center justify-center">
+        {isOpen ? (
+          <h1 className="text-2xl font-bold">LuvUI</h1>
+        ) : (
+          <h1 className="text-2xl font-bold">L</h1>
+        )}
       </div>
 
       <nav className="space-y-2">
-        {links.map((link) => (
+        {links.map(({ name, path, icon: Icon }) => (
           <NavLink
-            key={link.path}
-            to={link.path}
+            key={path}
+            to={path}
+            end={path === "/dashboard"}
             className={({ isActive }) =>
-              `
-              block rounded-lg px-4 py-3 transition-all
-              ${
+              `flex items-center rounded-lg px-4 py-3 transition-all ${
+                isOpen ? "gap-3 justify-start" : "justify-center"
+              } ${
                 isActive
                   ? "bg-[var(--sidebar-accent)] text-white"
                   : "text-[var(--sidebar-foreground)] hover:bg-[var(--muted)]"
-              }
-            `
+              }`
             }
           >
-            {link.name}
+            <Icon size={18} />
+            <span
+              className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
+                isOpen ? "ml-0 w-auto opacity-100" : "w-0 opacity-0"
+              }`}
+            >
+              {name}
+            </span>
           </NavLink>
         ))}
       </nav>
-
     </aside>
   );
 };

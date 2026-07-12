@@ -2,6 +2,7 @@ import React from "react";
 
 const Avatar = ({
   src,
+  name,
   alt = "Avatar",
   size = "md",
   className = "",
@@ -23,6 +24,7 @@ const Avatar = ({
   return src ? (
     <img
       src={src}
+      name={name}
       alt={alt}
       className={`
         rounded-full

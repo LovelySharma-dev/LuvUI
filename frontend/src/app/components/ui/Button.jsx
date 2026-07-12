@@ -106,7 +106,7 @@ const Button = ({
     >
       {loading ? (
         <>
-          <Spinner size="text-current" />
+          <Spinner size="sm" />
           {children}
         </>
       ) : (

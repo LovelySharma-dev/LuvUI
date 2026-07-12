@@ -7,8 +7,8 @@ import Signup from "./pages/Signup"
 import Dashboard from "./pages/Dashboard"
 import NotFound from "./pages/NotFound"
 import PricingPage from "./pages/PricingPage";
-import ComponentsLibrary from "./pages/ComponentsLibrary";
 import ComponentDetails from "./pages/ComponentDetails";
+import Components from "./pages/Components"
 import AIStudio from "./pages/AIStudio";
 import GenerationHistory from "./pages/GenerationHistory";
 import PaymentHistory from "./pages/PaymentHistory";
@@ -46,7 +46,7 @@ const router = createBrowserRouter([
             },
             {path: "pricing", Component: PricingPage},
             {path: "docs", Component:Documentation},
-            {path: "components", Component: ComponentsLibrary},
+            {path: "components", Component: Components},
             {path: "components/:slug", Component: ComponentDetails}
         ]
     },
@@ -67,6 +67,7 @@ const router = createBrowserRouter([
                 index: true,
                 Component: Dashboard
             },
+             { path: "components", Component: Components },
             {path: "studio", Component: AIStudio},
             {path: "history", Component: GenerationHistory},
             {path: "payments", Component: PaymentHistory},
