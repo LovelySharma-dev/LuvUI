@@ -7,7 +7,7 @@ const sizeMap = {
   lg: 'h-6 w-6 border-2',
 }
 
-const Spinner = ({ size = 'sm', className = '' }) => {
+const Spinner = ({ size = 'md', className = '' }) => {
   const dimension = sizeMap[size] ?? sizeMap.sm
 
   return (

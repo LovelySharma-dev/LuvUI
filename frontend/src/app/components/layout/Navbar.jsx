@@ -1,6 +1,6 @@
 import Logo from "./Logo";
 import Button from "../ui/Button";
-
+import { NavLink } from "react-router-dom";
 const Navbar = () => {
   return (
     <nav className="border-b border-[var(--border)] bg-[var(--background)]">
@@ -10,17 +10,24 @@ const Navbar = () => {
 
         <div className="flex items-center gap-4">
 
-          <Button variant="ghost">
+           <NavLink to="/docs">
+           <Button variant="ghost">
             Docs
           </Button>
+           </NavLink>
+          
 
+          <NavLink to='/pricing'>
           <Button variant="ghost">
             Pricing
           </Button>
+          </NavLink>
 
-          <Button variant="default">
+          <NavLink to='/signup'>
+            <Button variant="default">
             Get Started
           </Button>
+          </NavLink>
 
         </div>
 

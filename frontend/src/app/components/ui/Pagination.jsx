@@ -1,0 +1,33 @@
+import Button from "./Button";
+
+const Pagination = ({
+  page,
+  totalPages,
+  onPageChange,
+}) => {
+  return (
+    <div className="flex items-center justify-center gap-3">
+      <Button
+        variant="secondary"
+        disabled={page === 1}
+        onClick={() => onPageChange(page - 1)}
+      >
+        Previous
+      </Button>
+
+      <span className="text-sm text-[var(--muted-foreground)]">
+        Page {page} of {totalPages}
+      </span>
+
+      <Button
+        variant="secondary"
+        disabled={page === totalPages}
+        onClick={() => onPageChange(page + 1)}
+      >
+        Next
+      </Button>
+    </div>
+  );
+};
+
+export default Pagination;

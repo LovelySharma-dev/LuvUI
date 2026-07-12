@@ -1,12 +1,15 @@
 import React from 'react'
 import { useAuth } from '../../../context/AuthContext'
 import { Navigate } from "react-router-dom";
-
+import Loader from '../ui/Loader';
 const PublicRoute = ({children}) => {
     const {authUser, isCheckingAuth }= useAuth()
 
     if(isCheckingAuth){
-        return <h1>Loading...</h1>
+        return <Loader
+      fullScreen
+      title="Checking authentication..."
+    />
     }
 
     if(authUser){
