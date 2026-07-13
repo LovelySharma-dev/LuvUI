@@ -22,7 +22,8 @@ const Select = ({
           border
           border-[var(--border)]
           bg-[var(--input-background)]
-          px-4
+          pl-4
+          pr-10
           py-2.5
           text-[var(--foreground)]
           outline-none
