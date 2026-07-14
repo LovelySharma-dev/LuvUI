@@ -66,7 +66,7 @@ const Dashboard = () => {
           <div className="grid gap-6 md:grid-cols-3">
             <CreditCard
               credits={authUser?.credits ?? 0}
-              maxCredits={100}
+               maxCredits={authUser?.maxCredits ?? 100}
               
               
               onUpgrade={() => navigate("/dashboard/payments")}

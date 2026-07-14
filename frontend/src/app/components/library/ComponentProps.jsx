@@ -1,10 +1,10 @@
 import Card from "../ui/Card";
 
-const ComponentProps = () => {
+const ComponentProps = ({component}) => {
   return (
     <Card>
       <p className="text-[var(--muted-foreground)]">
-        Props documentation will be added here.
+        {component.documentation}
       </p>
     </Card>
   );

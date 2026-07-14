@@ -9,6 +9,8 @@ const PricingCard = ({
   credits,
   features,
   popular,
+  planId,
+  onSelect
 }) => {
   return (
     <Card
@@ -51,13 +53,12 @@ const PricingCard = ({
       </ul>
 
       <Button
-        className="mt-8 w-full"
-        variant={popular ? "premium" : "secondary"}
-      >
-        {name === "Free"
-          ? "Get Started"
-          : "Choose Plan"}
-      </Button>
+  className="mt-8 w-full"
+  variant={popular ? "premium" : "secondary"}
+  onClick={() => onSelect?.(planId)}
+>
+  Choose Plan
+</Button>
     </Card>
   );
 };

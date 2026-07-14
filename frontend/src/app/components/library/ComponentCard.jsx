@@ -24,12 +24,12 @@ const ComponentCard = ({
 
           <Badge
             variant={
-              component.premium
+              component.isPremium
                 ? "premium"
                 : "accent"
             }
           >
-            {component.premium ? "PRO" : "Free"}
+            {component.isPremium ? "PRO" : "Free"}
           </Badge>
         </div>
 

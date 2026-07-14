@@ -1,11 +1,21 @@
 import Card from "../ui/Card";
+import EmptyState from "../ui/EmptyState";
 
-const ComponentPreview = () => {
+const ComponentPreview = ({ component }) => {
   return (
     <Card>
-      <div className="flex h-64 items-center justify-center rounded-[var(--radius)] bg-[var(--secondary)]">
-        Live Preview
-      </div>
+      {component.previewImage ? (
+        <img
+          src={component.previewImage}
+          alt={component.name}
+          className="w-full rounded-[var(--radius)]"
+        />
+      ) : (
+        <EmptyState
+          title="Preview unavailable"
+          description="No preview has been uploaded."
+        />
+      )}
     </Card>
   );
 };

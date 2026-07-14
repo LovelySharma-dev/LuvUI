@@ -23,10 +23,25 @@ export const getComponents = async (req, res) => {
     // };
 
     if (search) {
-      query.name = {
-        $regex: search,
-        $options: "i",
-      };
+      query.$or = [
+        {
+          name: {
+            $regex: search,
+            $options: "i",
+          },
+        },
+        {
+          description: {
+            $regex: search,
+            $options: "i",
+          },
+        },
+        {
+          tags: {
+            $in: [new RegExp(search, "i")],
+          },
+        },
+      ];
     }
 
     const pageNum = Math.max(1, Number(page) || 1);
@@ -34,7 +49,7 @@ export const getComponents = async (req, res) => {
 
     const components = await Component.find(query)
       .select("name slug description category previewImage isPremium tags")
-      .skip((page - 1) * limitNum)
+      .skip((pageNum - 1) * limitNum)
       .limit(limitNum)
       .sort({ createdAt: -1 });
 

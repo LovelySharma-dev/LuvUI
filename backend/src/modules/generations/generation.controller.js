@@ -64,7 +64,7 @@ export const deleteGeneration = async (req, res) => {
   }
 
   try {
-    const generation = await Generation.findByIdAndDelete({
+    const generation = await Generation.findOneAndDelete({
       _id: req.params.id,
       user: req.user._id,
     });
