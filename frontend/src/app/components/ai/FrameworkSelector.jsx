@@ -20,7 +20,7 @@ const FrameworkSelector = ({
             label: "Vue",
           },
           {
-            value: "next",
+            value: "nextjs",
             label: "Next.js",
           },
         ]}

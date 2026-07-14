@@ -4,7 +4,10 @@ import { generateComponent } from "../../services/ai";
 
 import PageContainer from "../components/layout/PageContainer";
 import PageHeader from "../components/shared/PageHeader";
-
+import {
+  copyCode,
+  downloadCode,
+} from "../../utils/codeUtils";
 import Loader from "../components/ui/Loader";
 import EmptyState from "../components/ui/EmptyState";
 import PromptEditor from "../components/ai/PromptEditor";
@@ -21,6 +24,7 @@ const AIStudio = () => {
   const [style, setStyle] = useState("tailwind");
   const [generatedCode, setGeneratedCode] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [model, setModel] = useState("openai/gpt-oss-20b:free");
 
   const handleGenerate = async () => {
     if (isGenerating || !prompt.trim()) return;
@@ -33,6 +37,7 @@ const AIStudio = () => {
         prompt,
         framework,
         style,
+        model
       });
 
       setGeneratedCode(res.data.generatedCode);
@@ -46,51 +51,23 @@ const AIStudio = () => {
     }
   };
 
-  const handleCopy = async () => {
-    if (!generatedCode) return;
+ const handleCopy = async () => {
+  try {
+    await copyCode(generatedCode);
 
-    try {
-      await navigator.clipboard.writeText(generatedCode);
+    // TODO: Replace with Toast
+    alert("Code copied!");
+  } catch (error) {
+    console.error(error);
+  }
+};
 
-      // TODO: Replace with toast
-      alert("Code copied to clipboard!");
-    } catch (error) {
-      console.error("Failed to copy code:", error);
-
-      // TODO: Replace with toast
-      alert("Failed to copy code.");
-    }
-  };
-
-  const handleDownload = () => {
-    if (!generatedCode) return;
-
-    const blob = new Blob([generatedCode], {
-      type: "text/plain",
-    });
-
-    const url = URL.createObjectURL(blob);
-
-    const fileName =
-      prompt
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "")
-        .slice(0, 40)
-         || "component";
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `luvui-${fileName}.jsx`;
-
-    document.body.appendChild(link);
-    link.click();
-
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
+ const handleDownload = () => {
+  downloadCode(
+    generatedCode,
+    "GeneratedComponent.jsx"
+  );
+};
   return (
     <PageContainer className="space-y-8 py-8">
       <PageHeader

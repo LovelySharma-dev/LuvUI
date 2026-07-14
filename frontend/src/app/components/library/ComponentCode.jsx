@@ -1,12 +1,10 @@
 import Card from "../ui/Card";
 
-const ComponentCode = () => {
+const ComponentCode = ({ component }) => {
   return (
     <Card>
       <pre className="overflow-auto rounded-[var(--radius)] bg-[var(--background-deep)] p-4 text-sm">
-{`<Button>
-  Click Me
-</Button>`}
+        {component.generatedCode ?? component.npmImport}
       </pre>
     </Card>
   );
